@@ -4,13 +4,15 @@ Use GNU Make and Python 3.9 or newer from the repository root. The data step use
 
 ## Game data
 
-The repository contains the engine, game logic, build tools and the data index in `data/assets.h`. The maps, textures, models, glyphs and music come prebuilt in the [v1.2.0 Brick ZIP](https://github.com/jonasnkb/breakwater-ghostline/releases/download/v1.2.0/Breakwater-Ghostline-Brick.zip). The original art pipeline is outside this build.
+The repository contains the engine, game logic, build tools and the data index in `data/assets.h`. The [asset terms](ASSETS.md) cover the game data. The maps, textures, models, glyphs and music come prebuilt in the [v1.2.0 Brick ZIP](https://github.com/jonasnkb/breakwater-ghostline/releases/download/v1.2.0/Breakwater-Ghostline-Brick.zip). The original art pipeline is outside this build.
 
 `make brick` and `make mac` fetch the ZIP automatically on first use. To prepare an offline build with an existing download, run
 
 ```sh
 make data ARCHIVE=/path/to/Breakwater-Ghostline-Brick.zip
 ```
+
+If the download fails with a certificate error, download the ZIP in your browser and run the offline command above. On macOS, the latest build script uses the system certificate bundle when Python has an empty trust store and no custom certificate paths.
 
 `tools/prepare.py` reads 135,414,032 bytes at offset 79,760 in the release core without executing it. It verifies the SHA-256 digest below before replacing `build/assets.bin`. Later builds verify the cached file locally. Use the linked release for this step because other builds may place the data at a different offset.
 

@@ -1,7 +1,10 @@
 """Recover the pinned art, music, and map data from a Ghostline 1.2 ZIP."""
 import argparse
 import hashlib
+import os
 from pathlib import Path
+import ssl
+import sys
 import tempfile
 import urllib.request
 import zipfile
@@ -14,6 +17,17 @@ SIZE = 135_414_032
 SHA256 = "4c5b7b9a07d7f4ac1f92eaf58cdb83d08b146cc35ef269dd3034b9ad2548bcde"
 OUT = Path(__file__).resolve().parents[1] / "build" / "assets.bin"
 CHUNK = 1024 * 1024
+
+
+def download_context():
+    context = ssl.create_default_context()
+    # Some macOS Python installations ship without a populated CA store.
+    # Keep certificate and hostname checks enabled and respect user overrides.
+    if (sys.platform == "darwin" and not context.cert_store_stats()["x509_ca"]
+            and "SSL_CERT_FILE" not in os.environ and "SSL_CERT_DIR" not in os.environ
+            and Path("/etc/ssl/cert.pem").is_file()):
+        context.load_verify_locations(cafile="/etc/ssl/cert.pem")
+    return context
 
 
 def digest(stream, dest=None):
@@ -57,7 +71,7 @@ def prepare(archive):
     else:
         print(f"Downloading {URL}", flush=True)
         with tempfile.TemporaryFile(dir=OUT.parent) as temp:
-            with urllib.request.urlopen(URL, timeout=90) as response:
+            with urllib.request.urlopen(URL, timeout=90, context=download_context()) as response:
                 while block := response.read(CHUNK):
                     if temp.tell() + len(block) > 160 * CHUNK:
                         raise ValueError("Unexpected release size")
