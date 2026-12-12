@@ -1,0 +1,13 @@
+/build/
+/Ghostline.app/
+*.zip
+*.so
+*.dylib
+*.o
+*.bin
+*.log
+*.tmp
+.DS_Store
+__pycache__/
+.zig-cache/
+.zig-cache-global/

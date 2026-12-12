@@ -1,0 +1,10 @@
+{
+    "package": "dk.breakwater.ghostline",
+    "label": "Ghostline",
+    "icontop": "../../Themes/002/no-art.png",
+    "icon": "icon.png",
+    "background": "../../Themes/002/skin/bg.png",
+    "themecolor": "FFFFFF",
+    "launch": "launch.sh",
+    "description": "Breakwater Ghostline / Four maps, four modes, offline matches"
+}
